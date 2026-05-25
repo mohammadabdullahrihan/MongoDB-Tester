@@ -33,32 +33,17 @@ export default {
         grid: '48px 48px',
       },
       animation: {
-        'fade-in': 'fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards',
-        'slide-up': 'slideUp 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards',
-        'slide-in-right': 'slideInRight 0.45s cubic-bezier(0.4, 0, 0.2, 1) forwards',
-        float: 'float 6s ease-in-out infinite',
-        'pulse-soft': 'pulseSoft 2.5s ease-in-out infinite',
+        'fade-in': 'fadeIn 0.2s ease-out both',
+        'pulse': 'pulse 2s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
         },
-        slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(16px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        slideInRight: {
-          '0%': { opacity: '0', transform: 'translateX(20px)' },
-          '100%': { opacity: '1', transform: 'translateX(0)' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0)' },
-          '50%': { transform: 'translateY(-8px)' },
-        },
-        pulseSoft: {
+        pulse: {
           '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.6' },
+          '50%': { opacity: '0.5' },
         },
       },
     },

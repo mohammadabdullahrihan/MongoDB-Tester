@@ -48,13 +48,12 @@ const FEATURES = [
 
 export default function EmptyStateCard() {
   return (
-    <section className="empty-state-card animate-fade-in">
+    <section className="empty-state-card">
       <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-mongodb-greenlight/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-mongodb-darkgreen/20 blur-3xl" />
 
       <div className="relative flex flex-col items-center px-4 py-12 text-center sm:px-8 sm:py-14">
         <div className="relative mb-8">
-          <div className="absolute inset-0 scale-150 animate-pulse-soft rounded-full bg-mongodb-greenlight/15 blur-2xl" />
           <div className="empty-state-icon relative flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-mongodb-darkgreen to-mongodb-green">
             <svg className="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path
@@ -71,10 +70,7 @@ export default function EmptyStateCard() {
         </div>
 
         <span className="empty-state-pill mb-3 inline-flex items-center gap-1.5 rounded-full px-3.5 py-1 text-[11px] font-semibold uppercase tracking-widest">
-          <span className="relative flex h-1.5 w-1.5">
-            <span className="empty-state-ping absolute inline-flex h-full w-full animate-ping rounded-full opacity-60" />
-            <span className="empty-state-dot relative inline-flex h-1.5 w-1.5 rounded-full" />
-          </span>
+          <span className="empty-state-dot inline-flex h-1.5 w-1.5 rounded-full" />
           Connect to begin
         </span>
 
@@ -94,11 +90,10 @@ export default function EmptyStateCard() {
         </p>
 
         <div className="mt-10 grid w-full max-w-2xl gap-3 sm:grid-cols-3">
-          {FEATURES.map((feature, i) => (
+          {FEATURES.map((feature) => (
             <div
               key={feature.label}
-              className={`empty-state-feature group flex flex-col items-center gap-2.5 rounded-2xl border px-4 py-4 ${feature.gradient} animate-reveal`}
-              style={{ animationDelay: `${0.1 + i * 0.08}s`, opacity: 0 }}
+              className={`empty-state-feature flex flex-col items-center gap-2.5 rounded-2xl border px-4 py-4 ${feature.gradient}`}
             >
               <span className="empty-state-feature-icon flex h-10 w-10 items-center justify-center rounded-xl">
                 {feature.icon}

@@ -7,11 +7,10 @@ export default function Toast({ toasts, onRemove }) {
         <div
           key={toast.id}
           role="status"
-          className={`flex min-w-[300px] max-w-sm items-center gap-3 rounded-xl border px-4 py-3.5 text-sm shadow-card backdrop-blur-xl animate-slide-in-right transition-all duration-300 ease-smooth ${
-            toast.type === 'error'
-              ? 'border-red-500/40 bg-red-950/95 text-red-100'
-              : 'border-mongodb-green/40 bg-mongodb-elevated/95 text-white ring-1 ring-mongodb-green/20'
-          }`}
+          className={`flex min-w-[300px] max-w-sm items-center gap-3 rounded-xl border px-4 py-3.5 text-sm shadow-card backdrop-blur-xl animate-fade-in ${toast.type === 'error'
+            ? 'border-red-500/40 bg-red-950/95 text-red-100'
+            : 'border-mongodb-green/40 bg-mongodb-elevated/95 text-white ring-1 ring-mongodb-green/20'
+            }`}
         >
           {toast.type === 'success' && (
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-mongodb-green/20">
@@ -24,7 +23,7 @@ export default function Toast({ toasts, onRemove }) {
           <button
             type="button"
             onClick={() => onRemove(toast.id)}
-            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gray-400 transition-all duration-300 ease-smooth hover:bg-white/10 hover:text-white"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-white/10 hover:text-white"
             aria-label="Dismiss"
           >
             ×

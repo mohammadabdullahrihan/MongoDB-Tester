@@ -11,6 +11,59 @@ import {
 
 const router = Router();
 
+function friendlyError(err) {
+  const msg = err.message || '';
+
+  // SSL/TLS errors
+  if (msg.includes('ssl') || msg.includes('SSL') || msg.includes('tlsv1') || msg.includes('TLS')) {
+    if (msg.includes('alert internal error')) {
+      return 'SSL/TLS handshake failed. Your cluster may require a different TLS version, or your IP may not be whitelisted in Atlas. Check your Atlas Network Access settings.';
+    }
+    if (msg.includes('certificate') || msg.includes('CERT')) {
+      return 'SSL certificate verification failed. If using a self-signed certificate, try adding ?tlsAllowInvalidCertificates=true to your connection string.';
+    }
+    return 'SSL/TLS connection error. Ensure your cluster supports TLS and your network allows secure connections.';
+  }
+
+  // Authentication errors
+  if (msg.includes('Authentication failed') || msg.includes('auth') || err.code === 18) {
+    return 'Authentication failed. Please check your username and password in the connection string.';
+  }
+
+  // DNS / SRV lookup errors
+  if (msg.includes('querySrv') || msg.includes('ENOTFOUND') || msg.includes('getaddrinfo')) {
+    return 'Could not resolve the hostname. Check your connection string for typos, or verify your internet/DNS is working.';
+  }
+
+  // Timeout errors
+  if (msg.includes('timed out') || msg.includes('timeout') || msg.includes('ETIMEDOUT')) {
+    return 'Connection timed out. Ensure your MongoDB server is running and your IP is whitelisted in Atlas Network Access.';
+  }
+
+  // Connection refused
+  if (msg.includes('ECONNREFUSED')) {
+    return 'Connection refused. Make sure MongoDB is running on the specified host and port.';
+  }
+
+  // Connection reset
+  if (msg.includes('ECONNRESET')) {
+    return 'Connection was reset by the server. This may be a network issue or the server rejected the connection.';
+  }
+
+  // Network unreachable
+  if (msg.includes('ENETUNREACH') || msg.includes('EHOSTUNREACH')) {
+    return 'Network unreachable. Check your internet connection and firewall settings.';
+  }
+
+  // Invalid connection string format
+  if (msg.includes('Invalid connection string') || msg.includes('Invalid scheme')) {
+    return 'Invalid connection string format. It should start with mongodb:// or mongodb+srv://';
+  }
+
+  // Fallback: return original but trimmed
+  return msg.length > 200 ? msg.substring(0, 200) + '...' : msg || 'Failed to connect to MongoDB.';
+}
+
 function requireConnection(req, res, next) {
   if (!isConnected()) {
     return res.status(400).json({
@@ -61,7 +114,7 @@ router.post('/test-connection', async (req, res) => {
     await disconnect();
     res.status(400).json({
       success: false,
-      error: err.message || 'Failed to connect to MongoDB.',
+      error: friendlyError(err),
     });
   }
 });

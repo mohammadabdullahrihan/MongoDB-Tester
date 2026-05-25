@@ -1,4 +1,4 @@
-import Spinner from './Spinner';
+import { LoadingDots } from './Spinner';
 
 const SAMPLE_USERS = [
   { name: 'Alice Chen', email: 'alice@example.com', age: 28, color: 'from-emerald-500/20 to-teal-600/10' },
@@ -55,17 +55,24 @@ export default function DemoDataPanel({ onCreate, loading, demoCreated }) {
         ))}
       </div>
 
-      <button type="button" className="btn-primary" onClick={onCreate} disabled={loading}>
-        {loading ? <Spinner size="sm" /> : (
+      <button
+        type="button"
+        className={`btn-primary ${loading ? 'btn-loading' : ''}`}
+        onClick={onCreate}
+        disabled={loading}
+      >
+        {loading ? (
+          <LoadingDots />
+        ) : (
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>
         )}
-        {demoCreated ? 'Re-seed Demo Data' : 'Create Demo Data'}
+        {loading ? 'Creating...' : demoCreated ? 'Re-seed Demo Data' : 'Create Demo Data'}
       </button>
 
       {demoCreated && (
-        <p className="mt-4 flex animate-fade-in items-center gap-2 text-sm text-mongodb-greenlight">
+        <p className="mt-4 flex items-center gap-2 text-sm text-mongodb-greenlight">
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>

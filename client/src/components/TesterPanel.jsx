@@ -123,9 +123,8 @@ export default function TesterPanel({
             key={tab.id}
             type="button"
             onClick={() => setActiveTab(tab.id)}
-            className={`tab-btn flex items-center gap-2 ${
-              activeTab === tab.id ? 'tab-btn-active' : 'tab-btn-inactive'
-            }`}
+            className={`tab-btn flex items-center gap-2 ${activeTab === tab.id ? 'tab-btn-active' : 'tab-btn-inactive'
+              }`}
           >
             <svg className="h-4 w-4 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={TAB_ICONS[tab.id]} />
@@ -168,9 +167,8 @@ export default function TesterPanel({
                     {documents.map((doc, i) => (
                       <tr
                         key={doc._id}
-                        className={`transition-all duration-300 ease-smooth hover:bg-mongodb-green/[0.04] ${
-                          i % 2 === 0 ? 'bg-transparent' : 'bg-mongodb-dark/30'
-                        }`}
+                        className={`hover:bg-mongodb-green/[0.04] ${i % 2 === 0 ? 'bg-transparent' : 'bg-mongodb-dark/30'
+                          }`}
                       >
                         <td className="px-5 py-4">
                           <div className="flex items-center gap-3">

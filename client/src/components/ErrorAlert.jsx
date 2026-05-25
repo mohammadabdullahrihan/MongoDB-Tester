@@ -16,7 +16,7 @@ export default function ErrorAlert({ message, onDismiss }) {
         <button
           type="button"
           onClick={onDismiss}
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-red-300 transition-all duration-300 ease-smooth hover:bg-red-500/20 hover:text-white"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-red-300 hover:bg-red-500/20 hover:text-white"
           aria-label="Dismiss error"
         >
           ×

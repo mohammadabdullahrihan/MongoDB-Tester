@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply min-h-screen antialiased bg-mongodb-dark text-mongodb-white transition-colors duration-500 ease-smooth;
+    @apply min-h-screen antialiased bg-mongodb-dark text-mongodb-white;
   }
 
   ::selection {
@@ -25,15 +25,11 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-mongodb-slate/60 transition-colors duration-300 hover:bg-mongodb-green/40;
+    @apply rounded-full bg-mongodb-slate/60 hover:bg-mongodb-green/40;
   }
 }
 
 @layer utilities {
-  .ease-smooth {
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
   .shadow-glow-sm {
     box-shadow: 0 0 20px rgba(19, 170, 82, 0.2);
   }
@@ -50,45 +46,80 @@
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(19, 170, 82, 0.12);
   }
 
-  .animate-reveal {
-    animation: reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-  }
-
-  .animate-reveal-delay-1 {
-    animation: reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.08s forwards;
-    opacity: 0;
-  }
-
-  .animate-reveal-delay-2 {
-    animation: reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.16s forwards;
-    opacity: 0;
-  }
-
-  .animate-reveal-delay-3 {
-    animation: reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.24s forwards;
-    opacity: 0;
+  .animate-fade-in {
+    animation: fadeIn 0.2s ease-out both;
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-mongodb-darkgreen to-mongodb-green px-5 py-2.5 text-sm font-semibold text-white shadow-glow-sm transition-all duration-300 ease-smooth hover:scale-[1.02] hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-mongodb-greenlight/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-mongodb-darkgreen to-mongodb-green px-5 py-2.5 text-sm font-semibold text-white shadow-glow-sm hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-mongodb-greenlight/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-mongodb-slate/60 bg-mongodb-elevated/80 px-5 py-2.5 text-sm font-semibold text-gray-200 backdrop-blur-sm transition-all duration-300 ease-smooth hover:border-mongodb-green/40 hover:bg-mongodb-slate/30 hover:text-white focus:outline-none focus:ring-2 focus:ring-mongodb-green/20 disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-mongodb-slate/60 bg-mongodb-elevated/80 px-5 py-2.5 text-sm font-semibold text-gray-200 backdrop-blur-sm hover:border-mongodb-green/40 hover:bg-mongodb-slate/30 hover:text-white focus:outline-none focus:ring-2 focus:ring-mongodb-green/20 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .btn-danger {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-900 to-red-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 ease-smooth hover:scale-[1.02] hover:from-red-800 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-red-500/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-900 to-red-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:from-red-800 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-red-500/40 disabled:cursor-not-allowed disabled:opacity-50;
   }
 
   .input-field {
-    @apply w-full rounded-xl border border-mongodb-slate/50 bg-mongodb-dark/90 px-4 py-3 text-sm text-white shadow-inner transition-all duration-300 ease-smooth placeholder:text-gray-500 focus:border-mongodb-green/60 focus:bg-mongodb-elevated focus:outline-none focus:ring-2 focus:ring-mongodb-green/25;
+    @apply w-full rounded-xl border border-mongodb-slate/50 bg-mongodb-dark/90 px-4 py-3 text-sm text-white shadow-inner placeholder:text-gray-500 focus:border-mongodb-green/60 focus:bg-mongodb-elevated focus:outline-none focus:ring-2 focus:ring-mongodb-green/25;
+  }
+
+  .navbar-shell {
+    @apply sticky top-0 z-50 border-b border-white/[0.06] bg-mongodb-dark/75 backdrop-blur-2xl;
+    box-shadow: 0 1px 0 rgba(0, 237, 100, 0.06), 0 8px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .navbar-logo {
+    @apply relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-mongodb-darkgreen/80 via-mongodb-elevated to-mongodb-dark ring-1 ring-mongodb-green/25 shadow-glow-sm;
+  }
+
+  .navbar-logo-glow {
+    @apply pointer-events-none absolute -inset-1 rounded-2xl bg-mongodb-greenlight/20 blur-lg;
+  }
+
+  .connection-card {
+    @apply relative overflow-hidden rounded-3xl border border-white/[0.08] bg-gradient-to-b from-mongodb-elevated/90 via-mongodb-elevated/75 to-mongodb-dark/60 p-6 shadow-card backdrop-blur-2xl sm:p-8;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.4),
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .connection-card:hover {
+    @apply border-mongodb-green/20;
+  }
+
+  .connection-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mongodb-greenlight/50 to-transparent;
+  }
+
+  .connection-card-orb {
+    @apply pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-mongodb-greenlight/10 blur-3xl;
+  }
+
+  .connection-input-wrap {
+    @apply relative rounded-2xl border border-mongodb-slate/40 bg-mongodb-dark/80 shadow-inner ring-1 ring-white/[0.03] focus-within:border-mongodb-green/50 focus-within:ring-mongodb-green/20;
+  }
+
+  .connection-input {
+    @apply w-full border-0 bg-transparent py-3.5 pl-12 pr-12 font-mono text-xs text-white placeholder:text-gray-500 focus:outline-none focus:ring-0 disabled:cursor-not-allowed disabled:opacity-60 sm:text-sm;
+  }
+
+  .connection-toggle {
+    @apply absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-gray-400 hover:bg-white/5 hover:text-mongodb-greenlight;
+  }
+
+  .connection-chip {
+    @apply rounded-lg border border-white/[0.06] bg-mongodb-dark/50 px-2.5 py-1 font-mono text-[10px] text-gray-500;
   }
 
   .card {
-    @apply relative overflow-hidden rounded-2xl border border-white/[0.06] bg-mongodb-elevated/70 p-6 shadow-card backdrop-blur-xl transition-all duration-500 ease-smooth hover:border-mongodb-green/15 hover:shadow-card-hover;
+    @apply relative overflow-hidden rounded-2xl border border-white/[0.06] bg-mongodb-elevated/70 p-6 shadow-card backdrop-blur-xl hover:border-mongodb-green/15;
   }
 
   .card::before {
@@ -97,7 +128,7 @@
   }
 
   .section-icon {
-    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mongodb-darkgreen to-mongodb-green text-white shadow-glow-sm ring-1 ring-mongodb-greenlight/20 transition-transform duration-300 ease-smooth;
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mongodb-darkgreen to-mongodb-green text-white shadow-glow-sm ring-1 ring-mongodb-greenlight/20;
   }
 
   .section-title {
@@ -109,7 +140,7 @@
   }
 
   .tab-btn {
-    @apply relative rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-300 ease-smooth;
+    @apply relative rounded-xl px-4 py-2.5 text-sm font-medium;
   }
 
   .tab-btn-active {
@@ -121,27 +152,23 @@
   }
 
   .badge-pill {
-    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 ease-smooth;
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider;
   }
 
   .user-avatar {
-    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-mongodb-green to-mongodb-darkgreen text-xs font-bold text-white ring-2 ring-mongodb-elevated transition-transform duration-300 ease-smooth;
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-mongodb-green to-mongodb-darkgreen text-xs font-bold text-white ring-2 ring-mongodb-elevated;
   }
 
   .panel-enter {
-    @apply animate-reveal;
+    @apply animate-fade-in;
   }
 
   .content-expand {
-    animation: expandIn 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: fadeIn 0.2s ease-out both;
   }
 
   .empty-state-card {
-    @apply relative overflow-hidden rounded-2xl border border-dashed border-mongodb-green/25 bg-gradient-to-b from-mongodb-darkgreen/10 via-mongodb-elevated/50 to-mongodb-elevated/70 p-0 shadow-card backdrop-blur-xl transition-all duration-500 ease-smooth hover:border-mongodb-green/35;
-  }
-
-  .empty-state-card:hover {
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(19, 170, 82, 0.12);
+    @apply relative overflow-hidden rounded-2xl border border-dashed border-mongodb-green/25 bg-gradient-to-b from-mongodb-darkgreen/10 via-mongodb-elevated/50 to-mongodb-elevated/70 p-0 shadow-card backdrop-blur-xl hover:border-mongodb-green/35;
   }
 
   .empty-state-card::before {
@@ -155,7 +182,7 @@
   }
 
   .empty-state-icon {
-    @apply ring-4 ring-mongodb-elevated/80 shadow-glow-sm transition-transform duration-500 ease-smooth;
+    @apply ring-4 ring-mongodb-elevated/80 shadow-glow-sm;
   }
 
   .empty-state-step {
@@ -175,15 +202,11 @@
   }
 
   .empty-state-feature {
-    @apply border-white/[0.06] transition-all duration-500 ease-smooth hover:-translate-y-1 hover:border-mongodb-green/25;
-  }
-
-  .empty-state-feature:hover {
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(19, 170, 82, 0.12);
+    @apply border-white/[0.06] hover:border-mongodb-green/25;
   }
 
   .empty-state-feature-icon {
-    @apply bg-mongodb-dark/60 text-mongodb-greenlight shadow-sm ring-1 ring-white/10 transition-all duration-300 ease-smooth group-hover:scale-110;
+    @apply bg-mongodb-dark/60 text-mongodb-greenlight shadow-sm ring-1 ring-white/10;
   }
 
   .empty-state-hint {
@@ -191,24 +214,152 @@
   }
 }
 
-@keyframes reveal {
+/* Simple Animations */
+@keyframes fadeIn {
   from {
     opacity: 0;
-    transform: translateY(16px);
   }
+
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-@keyframes expandIn {
+@keyframes spin {
   from {
-    opacity: 0;
-    transform: translateY(20px) scale(0.98);
+    transform: rotate(0deg);
   }
+
   to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotate(360deg);
   }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Loading Overlay - Lightweight */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 24, 32, 0.95);
+  animation: fadeIn 0.2s ease-out;
+  will-change: opacity;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 2rem;
+}
+
+/* SVG Spinner - GPU Optimized */
+.loading-spinner-wrap {
+  width: 56px;
+  height: 56px;
+  will-change: transform;
+}
+
+.loading-spinner {
+  width: 100%;
+  height: 100%;
+  animation: spin 1.5s linear infinite;
+  will-change: transform;
+}
+
+.loading-spinner-track {
+  stroke: rgba(19, 170, 82, 0.2);
+}
+
+.loading-spinner-head {
+  stroke: #00ed64;
+  stroke-linecap: round;
+}
+
+.loading-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.loading-message {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: white;
+  letter-spacing: 0.025em;
+}
+
+.loading-submessage {
+  font-size: 0.875rem;
+  color: #9ca3af;
+  max-width: 20rem;
+}
+
+/* Skeleton Loading Styles */
+.skeleton-card {
+  @apply relative overflow-hidden rounded-2xl border border-white/[0.06] bg-mongodb-elevated/50 p-6;
+}
+
+
+.skeleton-header {
+  @apply flex items-center gap-4 mb-4;
+}
+
+.skeleton-avatar {
+  @apply h-12 w-12 rounded-xl bg-mongodb-slate/30;
+}
+
+.skeleton-title-block {
+  @apply flex flex-col gap-2 flex-1;
+}
+
+.skeleton-content {
+  @apply flex flex-col gap-3;
+}
+
+.skeleton-line {
+  @apply h-3 rounded-full bg-mongodb-slate/30;
+}
+
+.skeleton-line.short {
+  @apply w-3/4;
+}
+
+.skeleton-line.shorter {
+  @apply w-1/2;
+}
+
+.skeleton-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+/* Simple Animation Utilities */
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out both;
+}
+
+.animate-pulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Simple Spinner */
+.spinner-svg {
+  animation: spin 1s linear infinite;
 }
