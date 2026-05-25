@@ -1,0 +1,214 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply min-h-screen antialiased bg-mongodb-dark text-mongodb-white transition-colors duration-500 ease-smooth;
+  }
+
+  ::selection {
+    @apply bg-mongodb-green/40 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-mongodb-dark;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-mongodb-slate/60 transition-colors duration-300 hover:bg-mongodb-green/40;
+  }
+}
+
+@layer utilities {
+  .ease-smooth {
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .shadow-glow-sm {
+    box-shadow: 0 0 20px rgba(19, 170, 82, 0.2);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 40px rgba(0, 237, 100, 0.12);
+  }
+
+  .shadow-card {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+
+  .shadow-card-hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(19, 170, 82, 0.12);
+  }
+
+  .animate-reveal {
+    animation: reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .animate-reveal-delay-1 {
+    animation: reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.08s forwards;
+    opacity: 0;
+  }
+
+  .animate-reveal-delay-2 {
+    animation: reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.16s forwards;
+    opacity: 0;
+  }
+
+  .animate-reveal-delay-3 {
+    animation: reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.24s forwards;
+    opacity: 0;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-mongodb-darkgreen to-mongodb-green px-5 py-2.5 text-sm font-semibold text-white shadow-glow-sm transition-all duration-300 ease-smooth hover:scale-[1.02] hover:shadow-glow focus:outline-none focus:ring-2 focus:ring-mongodb-greenlight/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-mongodb-slate/60 bg-mongodb-elevated/80 px-5 py-2.5 text-sm font-semibold text-gray-200 backdrop-blur-sm transition-all duration-300 ease-smooth hover:border-mongodb-green/40 hover:bg-mongodb-slate/30 hover:text-white focus:outline-none focus:ring-2 focus:ring-mongodb-green/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-red-900 to-red-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 ease-smooth hover:scale-[1.02] hover:from-red-800 hover:to-red-600 focus:outline-none focus:ring-2 focus:ring-red-500/40 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-mongodb-slate/50 bg-mongodb-dark/90 px-4 py-3 text-sm text-white shadow-inner transition-all duration-300 ease-smooth placeholder:text-gray-500 focus:border-mongodb-green/60 focus:bg-mongodb-elevated focus:outline-none focus:ring-2 focus:ring-mongodb-green/25;
+  }
+
+  .card {
+    @apply relative overflow-hidden rounded-2xl border border-white/[0.06] bg-mongodb-elevated/70 p-6 shadow-card backdrop-blur-xl transition-all duration-500 ease-smooth hover:border-mongodb-green/15 hover:shadow-card-hover;
+  }
+
+  .card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mongodb-green/30 to-transparent;
+  }
+
+  .section-icon {
+    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mongodb-darkgreen to-mongodb-green text-white shadow-glow-sm ring-1 ring-mongodb-greenlight/20 transition-transform duration-300 ease-smooth;
+  }
+
+  .section-title {
+    @apply text-lg font-bold tracking-tight text-white;
+  }
+
+  .section-subtitle {
+    @apply text-sm text-gray-400;
+  }
+
+  .tab-btn {
+    @apply relative rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-300 ease-smooth;
+  }
+
+  .tab-btn-active {
+    @apply bg-gradient-to-r from-mongodb-darkgreen to-mongodb-green text-white shadow-glow-sm;
+  }
+
+  .tab-btn-inactive {
+    @apply text-gray-400 hover:bg-white/5 hover:text-white;
+  }
+
+  .badge-pill {
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-all duration-300 ease-smooth;
+  }
+
+  .user-avatar {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-mongodb-green to-mongodb-darkgreen text-xs font-bold text-white ring-2 ring-mongodb-elevated transition-transform duration-300 ease-smooth;
+  }
+
+  .panel-enter {
+    @apply animate-reveal;
+  }
+
+  .content-expand {
+    animation: expandIn 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .empty-state-card {
+    @apply relative overflow-hidden rounded-2xl border border-dashed border-mongodb-green/25 bg-gradient-to-b from-mongodb-darkgreen/10 via-mongodb-elevated/50 to-mongodb-elevated/70 p-0 shadow-card backdrop-blur-xl transition-all duration-500 ease-smooth hover:border-mongodb-green/35;
+  }
+
+  .empty-state-card:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(19, 170, 82, 0.12);
+  }
+
+  .empty-state-card::before {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mongodb-green/40 to-transparent;
+  }
+
+  .empty-state-card::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-8 bottom-0 h-px bg-gradient-to-r from-transparent via-mongodb-green/25 to-transparent;
+  }
+
+  .empty-state-icon {
+    @apply ring-4 ring-mongodb-elevated/80 shadow-glow-sm transition-transform duration-500 ease-smooth;
+  }
+
+  .empty-state-step {
+    @apply bg-mongodb-elevated text-mongodb-greenlight shadow-md ring-2 ring-mongodb-green/30;
+  }
+
+  .empty-state-pill {
+    @apply bg-mongodb-green/15 text-mongodb-greenlight ring-1 ring-mongodb-green/25;
+  }
+
+  .empty-state-ping {
+    @apply bg-mongodb-greenlight;
+  }
+
+  .empty-state-dot {
+    @apply bg-mongodb-greenlight;
+  }
+
+  .empty-state-feature {
+    @apply border-white/[0.06] transition-all duration-500 ease-smooth hover:-translate-y-1 hover:border-mongodb-green/25;
+  }
+
+  .empty-state-feature:hover {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(19, 170, 82, 0.12);
+  }
+
+  .empty-state-feature-icon {
+    @apply bg-mongodb-dark/60 text-mongodb-greenlight shadow-sm ring-1 ring-white/10 transition-all duration-300 ease-smooth group-hover:scale-110;
+  }
+
+  .empty-state-hint {
+    @apply text-gray-500;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
